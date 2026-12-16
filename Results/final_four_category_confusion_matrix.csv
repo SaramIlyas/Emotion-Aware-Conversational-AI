@@ -1,0 +1,5 @@
+,Pred anger,Pred fear,Pred sadness,Pred neutral
+True anger,79,0,2,50
+True fear,0,51,5,9
+True sadness,1,2,80,19
+True neutral,30,5,30,1541
