@@ -1,14 +1,14 @@
 from pathlib import Path
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
-import numpy as np
+import pandas as pd
 
-matrix = np.array([
-    [79, 0, 2, 50],
-    [0, 51, 5, 9],
-    [1, 2, 80, 19],
-    [30, 5, 30, 1541]
-])
+root = Path(__file__).parent
+
+matrix = pd.read_csv(
+    root / "Results" / "final_four_category_confusion_matrix.csv",
+    index_col=0
+).to_numpy()
 
 labels = ["Anger", "Fear", "Sadness", "Neutral"]
 
@@ -24,8 +24,11 @@ ax.set_ylabel("Actual category")
 
 plt.tight_layout()
 
+folder = root / "figures_final"
+folder.mkdir(exist_ok=True)
+
 plt.savefig(
-    Path(__file__).parent / "figures_final" / "Confusion_Matrix.png",
+    folder / "Confusion_Matrix.png",
     dpi=300,
     bbox_inches="tight"
 )

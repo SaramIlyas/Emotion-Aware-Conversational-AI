@@ -1,3 +1,4 @@
+from pathlib import Path
 from datasets import load_dataset
 from transformers import pipeline
 from sklearn.metrics import precision_recall_fscore_support, accuracy_score
@@ -185,8 +186,11 @@ print(best_row)
 
 # SAVING RESULTS
 
+folder = Path(__file__).parent / "Results"
+folder.mkdir(exist_ok=True)
+
 results_df.to_csv(
-    "threshold_validation_results.csv",
+    folder / "threshold_validation_results.csv",
     index=False
 )
 
